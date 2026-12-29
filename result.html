@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            width: 350px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        .amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #16a34a;
+            margin: 25px 0;
+        }
+
+        p {
+            color: #64748b;
+        }
+
+        a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        a:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Prediction Result</h1>
+
+        <p>Your predicted sales amount is</p>
+
+        <div class="amount" id="result">₹ 0.00</div>
+
+        <a href="index.html">Predict Again</a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const prediction = params.get("prediction");
+
+        if (prediction !== null && !isNaN(prediction)) {
+            document.getElementById("result").textContent =
+                "₹ " + Number(prediction).toLocaleString("en-IN", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+        }
+    </script>
+
+</body>
+</html>
